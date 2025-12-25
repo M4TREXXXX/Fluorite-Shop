@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FLUORITE PRO</title>
+
+<style>
+*{box-sizing:border-box;font-family:Arial}
+body{margin:0;background:#050505;color:#fff}
+.hidden{display:none}
+
+/* LOGIN */
+#login{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+#login input{
+    padding:12px;
+    width:260px;
+    border-radius:6px;
+    border:none;
+}
+#login button{
+    margin-top:15px;
+    padding:12px 25px;
+    background:#1affd5;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+/* HEADER */
+header{
+    padding:20px;
+    text-align:center;
+    border-bottom:1px solid #1affd5;
+}
+header h1{color:#1affd5;font-size:2.5rem}
+
+/* PRODUCTS */
+.container{max-width:1100px;margin:auto;padding:40px 20px}
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+.card{
+    background:#0b0b0b;
+    border:1px solid #1affd5;
+    border-radius:12px;
+    padding:20px;
+    text-align:center;
+    transition:.3s;
+}
+.card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 0 25px #1affd560;
+}
+.card h2{color:#1affd5}
+.price{font-size:1.4rem;margin:15px}
+button.buy{
+    padding:12px 25px;
+    background:#1affd5;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* ORDER */
+#order{
+    background:#000;
+    padding:30px;
+    border-top:1px solid #1affd5;
+}
+#order input,select{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:6px;
+    border:none;
+}
+#order button{
+    width:100%;
+    padding:14px;
+    background:#1affd5;
+    border:none;
+    border-radius:6px;
+    font-size:1rem;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:25px;
+    color:#666;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+    <h1>FLUORITE</h1>
+    <input type="password" id="pass" placeholder="Access Password">
+    <button onclick="login()">ENTER</button>
+</div>
+
+<!-- MAIN -->
+<div id="main" class="hidden">
+
+<header>
+    <h1>FLUORITE STORE</h1>
+    <p>Premium Digital Products</p>
+</header>
+
+<div class="container">
+    <div class="products">
+
+        <div class="card">
+            <h2>IOS TOOL</h2>
+            <p>Full iOS Access</p>
+            <div class="price">$15</div>
+            <button class="buy" onclick="selectProduct('IOS TOOL','$15')">BUY</button>
+        </div>
+
+        <div class="card">
+            <h2>ANDROID TOOL</h2>
+            <p>Android Premium</p>
+            <div class="price">$10</div>
+            <button class="buy" onclick="selectProduct('ANDROID TOOL','$10')">BUY</button>
+        </div>
+
+        <div class="card">
+            <h2>E-SIGN</h2>
+            <p>Fast Certificate</p>
+            <div class="price">$10</div>
+            <button class="buy" onclick="selectProduct('E-SIGN','$7')">BUY</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- ORDER -->
+<div id="order">
+    <h2>Order</h2>
+    <input id="product" placeholder="Product" readonly>
+    <input id="price" placeholder="Price" readonly>
+    <input id="username" placeholder="https://t.me/M4TREXX">
+    <button onclick="sendOrder()">SEND ORDER</button>
+</div>
+
+<footer>
+    © 2025 FLUORITE – All Rights Reserved
+</footer>
+
+</div>
+
+<script>
+const PASSWORD="20080201"; // 
+
+function login(){
+    if(document.getElementById("pass").value===PASSWORD){
+        document.getElementById("login").style.display="none";
+        document.getElementById("main").style.display="block";
+    }else{
+        alert("Wrong password");
+    }
+}
+
+function selectProduct(p,pr){
+    document.getElementById("product").value=p;
+    document.getElementById("price").value=pr;
+    window.scrollTo(0,document.body.scrollHeight);
+}
+
+function sendOrder(){
+    const p=document.getElementById("product").value;
+    const pr=document.getElementById("price").value;
+    const u=document.getElementById("@M4TREXX").value;
+    const msg=`ORDER:%0AProduct: ${p}%0APrice: ${pr}%0AUser: ${u}`;
+    window.open(https://t.me/M4TREXX);
+}
+</script>
+
+</body>
+</html>
